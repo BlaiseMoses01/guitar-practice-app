@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+*.log
+voice/models/
+voice/sounds/
+voice/.venv/
+.claude/settings.local.json
+.claude/.settings.json

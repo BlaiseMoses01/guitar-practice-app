@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "guitar": {
+      "command": "node",
+      "args": [
+        "server/dist/index.js"
+      ]
+    }
+  }
+}

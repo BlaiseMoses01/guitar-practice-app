@@ -1,0 +1,22 @@
+[project]
+name = "guitar-voice"
+version = "0.1.0"
+description = "Always-on voice daemon: wake word -> STT -> headless Claude Code -> guitar MCP tools"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openwakeword~=0.6.0",
+    "onnxruntime>=1.17",
+    "faster-whisper>=1.1",
+    "sounddevice>=0.4.6",
+    "numpy",
+]
+
+[project.optional-dependencies]
+tts = ["piper-tts"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'"]
+# openwakeword 0.6.0 hard-depends on tflite-runtime, which has no cp312 wheels.
+# We run inference_framework="onnx" instead, so neutralize the dependency.
+override-dependencies = ["tflite-runtime; sys_platform == 'never'"]

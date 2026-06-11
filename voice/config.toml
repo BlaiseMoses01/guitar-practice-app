@@ -1,0 +1,32 @@
+# Voice daemon configuration. All paths are relative to the voice/ directory.
+
+[audio]
+# Name substring (case-insensitive) or integer device index. There is deliberately
+# no "system default" fallback — the default source is the PreSonus guitar interface.
+input_device = "C270"
+
+[wake]
+# Pretrained openWakeWord name ("hey_jarvis") or a path to a custom .onnx model
+# (e.g. "models/hey_claude.onnx" once trained via the openWakeWord Colab notebook).
+model = "hey_jarvis"
+threshold = 0.5    # raise toward 0.7 if music causes false wakes
+patience = 2       # consecutive 80ms frames over threshold required
+vad_gate = 0.0     # openwakeword's built-in VAD gate; 0 = off, try 0.3 during loud music
+
+[capture]
+silence_ms = 800        # end-of-utterance: this much trailing silence
+max_utterance_s = 10
+min_utterance_s = 1.0
+vad_threshold = 0.5     # Silero speech probability
+
+[stt]
+model = "base.en"       # upgrade to "small.en" if commands get misheard
+compute_type = "int8"
+initial_prompt = "Guitar practice voice commands: play, pause, loop the intro solo, stop the loop, metronome 90 bpm, playback speed 0.75, volume, save timestamp, half speed."
+
+[feedback]
+mode = "beep"           # "beep" | "tts" (tts requires: uv sync --extra tts)
+tts_voice = "en_US-lessac-medium"
+
+[claude]
+model = ""              # "" = session default; "haiku" for lower latency

@@ -1,0 +1,12 @@
+{
+  "name": "guitar-practice-app",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "extension"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces"
+  }
+}
